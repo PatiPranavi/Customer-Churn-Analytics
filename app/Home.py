@@ -1,3 +1,9 @@
+import os
+import sys
+
+ROOT_DIR = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
+if ROOT_DIR not in sys.path:
+    sys.path.insert(0, ROOT_DIR)
 import streamlit as st, pandas as pd, numpy as np, shap, matplotlib.pyplot as plt
 from src.models.predict import predict_proba_df
 from src.models.metrics import pr_auc, roc_auc, best_profit_threshold, precision_recall_f1
