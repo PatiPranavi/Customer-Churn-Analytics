@@ -3,8 +3,35 @@ from src.models.predict import predict_proba_df
 from src.models.metrics import pr_auc, roc_auc, best_profit_threshold, precision_recall_f1
 import joblib
 
-st.set_page_config(page_title="Churn Predictor — IBM Telco", layout="wide")
-st.title("📉 Customer Churn Predictor — IBM Telco")
+st.set_page_config(
+    page_title="Customer Churn Analytics Dashboard",
+    page_icon="📊",
+    layout="wide"
+)
+
+st.title("📊 Customer Churn Analytics Dashboard")
+c1, c2, c3 = st.columns(3)
+
+with c1:
+    st.metric("ML Model", "XGBoost")
+
+with c2:
+    st.metric("Dashboard", "Streamlit")
+
+with c3:
+    st.metric("Explainability", "SHAP")
+
+st.markdown("""
+Analyze customer churn using Machine Learning and interactive business analytics.
+
+This dashboard enables:
+- 📈 Customer churn prediction
+- 📊 Business performance analysis
+- 🔍 Explainable AI using SHAP
+- ⚡ Interactive customer insights
+
+---
+""")
 
 def read_uploaded(file):
     name = file.name.lower()
@@ -12,10 +39,14 @@ def read_uploaded(file):
         return pd.read_excel(file, engine="openpyxl")
     return pd.read_csv(file)
 
-tab1, tab2, tab3 = st.tabs(["Batch scoring", "Single-customer calculator", "Model explainability (SHAP)"])
+tab1, tab2, tab3 = st.tabs([
+    "📊 Batch Prediction",
+    "👤 Customer Prediction",
+    "🧠 SHAP Explainability"
+])
 
 with tab1:
-    st.subheader("Batch scoring & evaluation")
+    st.subheader("📊 Batch Customer Churn Prediction")
     uploaded = st.file_uploader("Upload CSV/XLSX to score/evaluate", type=["csv","xlsx","xls"], key="batch")
     if uploaded is not None:
         df = read_uploaded(uploaded)
@@ -46,7 +77,7 @@ with tab1:
         st.info("Upload the Kaggle CSV/XLSX you trained on to view metrics and scores.")
 
 with tab2:
-    st.subheader("Interactive churn probability calculator")
+    st.subheader("👤 Individual Customer Churn Prediction")
     st.caption("Provide customer details to estimate churn probability with the saved model.")
     colA, colB, colC = st.columns(3)
     with colA:
@@ -84,7 +115,7 @@ with tab2:
         st.success(f"Estimated churn probability: {prob:.3f}")
 
 with tab3:
-    st.subheader("Global explainability (SHAP)")
+    st.subheader("🧠 Global Model Explainability")
     st.caption("Upload a CSV/XLSX (sampled to 500 rows) and see a global beeswarm plot.")
 
     shap_file = st.file_uploader("Upload a CSV/XLSX (optional)", type=["csv","xlsx","xls"], key="shap")
