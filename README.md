@@ -1,74 +1,116 @@
+# 📊 Customer Churn Analytics Dashboard
 
-# telco-churn-mlops — IBM Telco Customer Churn (End-to-End)
+## Overview
 
-An end-to-end ML project using the **IBM Telco Customer Churn** dataset from Kaggle to demonstrate the full pipeline:
-data ingestion → EDA → feature engineering → modeling → evaluation → **Streamlit app** deployment.
+Customer churn prediction helps businesses identify customers who are likely to discontinue their services. This project presents an interactive machine learning dashboard built with Streamlit to analyze customer information, predict churn, and provide explainable AI insights using SHAP.
 
-Dataset: https://www.kaggle.com/datasets/yeanzc/telco-customer-churn-ibm-dataset
+The application demonstrates a complete machine learning workflow, including data preprocessing, model prediction, visualization, and interpretation of model outputs.
 
 ---
 
-## 1) Create repo on GitHub
-1. Create an empty repo named **telco-churn-mlops** (no README, no .gitignore).
-2. Locally:
+## Key Features
+
+- 📈 Interactive Streamlit dashboard
+- 🤖 Customer churn prediction using Machine Learning
+- 📊 Business KPI and customer insights
+- 🔍 SHAP explainability for model interpretation
+- 📉 Interactive charts with Plotly
+- ⚡ Fast and user-friendly interface
+- 🧹 Data preprocessing and feature engineering pipeline
+
+---
+
+## Technology Stack
+
+| Category | Tools |
+|----------|-------|
+| Language | Python |
+| Dashboard | Streamlit |
+| Machine Learning | Scikit-learn, XGBoost |
+| Data Analysis | Pandas, NumPy |
+| Visualization | Plotly |
+| Explainability | SHAP |
+
+---
+
+## Dataset
+
+This project uses the **Telco Customer Churn Dataset**, which contains customer demographics, subscription information, account details, and churn labels. The dataset is used to train a classification model capable of predicting customer churn.
+
+---
+
+## Project Structure
+
+```
+Customer-Churn-Analytics/
+│
+├── app/
+├── src/
+│   ├── models/
+│   ├── features/
+│   └── utils/
+├── scripts/
+├── requirements.txt
+├── README.md
+└── LICENSE
+```
+
+---
+
+## Installation
+
+Clone the repository
+
 ```bash
-git clone <YOUR_EMPTY_REPO_URL>
-cd telco-churn-mlops
-python -m venv .venv && source .venv/bin/activate   # Windows: .venv\Scripts\activate
+git clone https://github.com/PatiPranavi/Customer-Churn-Analytics.git
+```
+
+Install the required packages
+
+```bash
 pip install -r requirements.txt
 ```
 
----
+Run the Streamlit application
 
-## 2) Download the Kaggle dataset
-
-### Option A — Kaggle API (recommended)
-1. Get an API token from Kaggle (Profile → Account → Create New Token). Save `kaggle.json` to:
-   - **Linux/Mac:** `~/.kaggle/kaggle.json`
-   - **Windows:** `C:\Users\<you>\.kaggle\kaggle.json`
-2. Run:
 ```bash
-python scripts/download_kaggle_data.py
-```
-This downloads and unzips files under `data/raw/`.
-
-### Option B — Manual
-Download from the link above and place CSV(s) into `data/raw/`.
-
----
-
-## 3) Train & run the app
-```bash
-# Quick start: train on the Kaggle CSV and launch Streamlit
-python -m src.models.train --csv data/raw/Telco-Customer-Churn.csv
 streamlit run app/Home.py
 ```
 
 ---
 
-## Project layout
-```
-data/
-  raw/        # Kaggle CSVs
-  processed/
-notebooks/    # EDA & experiments
-src/
-  data/ingest.py
-  features/build_features.py
-  models/train.py
-  models/predict.py
-  models/metrics.py
-  utils/io.py
-  utils/validation.py
-app/
-  Home.py
-tests/
-models/       # saved artifacts (gitignored)
-scripts/
-  download_kaggle_data.py
-```
+## Project Workflow
 
-## Notes
-- Primary model metric: **PR-AUC** (class imbalance) + calibration.
-- Business metric: **profit curve** based on outreach cost + incentive + saved margin.
-- Use SHAP for interpretability (add next step).
+1. Load customer data
+2. Perform preprocessing and feature engineering
+3. Train the machine learning model
+4. Predict customer churn
+5. Visualize business insights
+6. Explain predictions using SHAP
+
+---
+
+## Future Improvements
+
+- Compare multiple ML models
+- Customer segmentation analysis
+- Cloud deployment
+- Export prediction reports
+- Enhanced dashboard UI
+- Real-time prediction API
+
+---
+
+## Author
+
+**Pranavi Pati**
+
+B.Tech, National Institute of Technology Silchar
+
+GitHub: https://github.com/PatiPranavi
+
+---
+
+## License
+
+This repository is intended for educational and learning purposes.
